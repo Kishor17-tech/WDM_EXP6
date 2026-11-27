@@ -1,5 +1,4 @@
 ### EX6 Information Retrieval Using Vector Space Model in Python
-### DATE: 
 ### AIM: To implement Information Retrieval Using Vector Space Model in Python.
 ### Description: 
 <div align = "justify">
@@ -15,63 +14,63 @@ sklearn to demonstrate Information Retrieval using the Vector Space Model.
 5. Execute a sample query and display the search results along with similarity scores.
 
 ### Program:
+```
+import string
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
-    import requests
-    from bs4 import BeautifulSoup
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.metrics.pairwise import cosine_similarity
-    from nltk.tokenize import word_tokenize
-    from nltk.corpus import stopwords
-    import string
-    import nltk
+nltk.download('punkt')
+nltk.download('punkt_tab')
+nltk.download('stopwords')
 
-    nltk.download('punkt')
-    nltk.download('stopwords')
+# Step 1: Sample documents
+documents = [
+    "Python is a popular programming language",
+    "Information retrieval deals with finding relevant information",
+    "The vector space model represents documents as vectors",
+    "Boolean models are used in information retrieval",
+    "Python is used for data science and machine learning"
+]
 
-###### Sample documents stored in a dictionary
-    documents = {
-        "doc1": "This is the first document.",
-        "doc2": "This document is the second document.",
-        "doc3": "And this is the third one.",
-        "doc4": "Is this the first document?",
-    }
+# Step 2: Preprocessing (tokenize, lowercase, remove stopwords and punctuation)
+stop_words = set(stopwords.words('english'))
 
-###### Preprocessing function to tokenize and remove stopwords/punctuation
-    def preprocess_text(text):
-        tokens = word_tokenize(text.lower())
-        tokens = [token for token in tokens if token not in stopwords.words("english") and token not in               string.punctuation]
-        return " ".join(tokens)
+def preprocess(text):
+    tokens = word_tokenize(text.lower())
+    tokens = [t for t in tokens if t not in stop_words and t not in string.punctuation]
+    return " ".join(tokens)
 
-###### Preprocess documents and store them in a dictionary
-    preprocessed_docs = {doc_id: preprocess_text(doc) for doc_id, doc in documents.items()}
+processed_docs = [preprocess(d) for d in documents]
+print("Preprocessed documents:")
+for i, d in enumerate(processed_docs, 1):
+    print(f"Doc {i}: {d}")
 
-###### Construct TF-IDF matrix
-    tfidf_vectorizer = TfidfVectorizer()
-    tfidf_matrix = tfidf_vectorizer.fit_transform(preprocessed_docs.values())
+# Step 3: TF-IDF matrix
+vectorizer = TfidfVectorizer()
+tfidf_matrix = vectorizer.fit_transform(processed_docs)
+print("\nTerms:", list(vectorizer.get_feature_names_out()))
+print("TF-IDF matrix shape:", tfidf_matrix.shape)
 
-###### Calculate cosine similarity between query and documents
-    def search(query, tfidf_matrix, tfidf_vectorizer):
-        //TYPE YOUR CODE HERE
+# Step 4: Search function using cosine similarity
+def search(query, top_n=3):
+    q = preprocess(query)
+    q_vec = vectorizer.transform([q])
+    scores = cosine_similarity(q_vec, tfidf_matrix).flatten()
+    ranked = scores.argsort()[::-1][:top_n]
+    return [(i, scores[i]) for i in ranked]
 
-###### Get input from user
-    query = input("Enter your query: ")
-
-###### Perform search
-    search_results = search(query, tfidf_matrix, tfidf_vectorizer)
-
-###### Display search results
-    print("Query:", query)
-    for i, result in enumerate(search_results, start=1):
-        print(f"\nRank: {i}")
-        print("Document ID:", result[0])
-        print("Document:", result[1])
-        print("Similarity Score:", result[2])
-        print("----------------------")
-
-###### Get the highest rank cosine score
-    highest_rank_score = max(result[2] for result in search_results)
-    print("The highest rank cosine score is:", highest_rank_score)
-
+# Step 5: Run a sample query
+query = "information retrieval model"
+print("\nQuery:", query)
+print("Search results:")
+for i, score in search(query):
+    print(f"Doc {i + 1} (score = {score:.4f}): {documents[i]}")
+```
 ### Output:
+<img width="891" height="564" alt="image" src="https://github.com/user-attachments/assets/34f04a09-f867-43ee-a370-f42b62a3c9d9" />
 
 ### Result:
+Hence the program has been executed, and all the outputs have been verified successfully.
